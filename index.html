@@ -85,6 +85,13 @@ h1,h2,h3,p{margin:0}
 .mlk{background:none;border:0;padding:4px 2px;font:inherit;color:var(--sage-d);text-decoration:underline;text-underline-offset:3px}
 .bar{height:12px;border:2px solid var(--ink);border-radius:8px;background:var(--cell);overflow:hidden}
 .bar i{display:block;height:100%;background:var(--sage-d)}
+.wx{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;margin-bottom:14px}
+.wd{background:var(--cream);border:2px solid var(--ink);border-radius:14px;padding:6px 0 5px;text-align:center;min-width:0;box-shadow:2px 3px 0 var(--shadow)}
+.wd.t{background:#E7D7A8}
+.wd .w{font-size:12px;font-weight:700;line-height:1.3}
+.wd .e{font-size:22px;line-height:1.35}
+.wd .tp{font-size:14px;font-weight:700;line-height:1.25}
+.wd .rp{font-size:12px;font-weight:700;color:#356078;line-height:1.3;min-height:15px}
 .dxbar{display:flex;align-items:center;gap:10px;margin:2px 0 16px}
 /* tab bar */
 .tabs{position:fixed;left:14px;right:14px;bottom:calc(var(--sab) + 12px);z-index:30;display:flex;gap:4px;background:var(--cream);border:2.5px solid var(--ink);border-radius:28px;padding:5px;box-shadow:3px 4px 0 var(--shadow)}
@@ -497,6 +504,45 @@ function vList(){
 }
 
 /* ============ 植物細節 ============ */
+/* ============ 天氣（Open-Meteo，台中） ============ */
+const WX_URL='https://api.open-meteo.com/v1/forecast?latitude=24.15&longitude=120.67&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max&timezone=Asia%2FTaipei&forecast_days=7';
+let WX={days:null,ts:0,err:false,loading:false};
+try{const c=JSON.parse(localStorage.getItem('greenlog_wx')||'null');if(c&&Array.isArray(c.days)){WX.days=c.days;WX.ts=c.ts||0}}catch(e){}
+const WEM={sun:'☀️',rain:'🌧️',cloud:'☁️',part:'⛅',fog:'🌫️',snow:'🌨️'};
+function wxKind(code,pop){
+  if((code>=51&&code<=67)||(code>=80&&code<=82)||(code>=95&&code<=99)||pop>=50)return 'rain';
+  if((code>=71&&code<=77)||code===85||code===86)return 'snow';
+  if(code===45||code===48)return 'fog';
+  if(code===3)return 'cloud';
+  if(code===2)return 'part';
+  return 'sun';
+}
+function wxHtml(){
+  const td=today();
+  const days=(WX.days||[]).filter(d=>d.date>=td).slice(0,7);
+  if(!days.length)return `<p class="note-s" style="grid-column:1/-1;margin:0">${WX.err?'天氣暫時載入不了':'天氣載入中…'}</p>`;
+  return days.map(d=>{
+    const [y,m,dd]=d.date.split('-').map(Number),isT=d.date===td;
+    const k=wxKind(d.code,d.pop||0),avg=Math.round((d.max+d.min)/2);
+    return `<div class="wd ${isT?'t':''}"><div class="w">${isT?'今天':'週'+WD[new Date(y,m-1,dd).getDay()]}</div><div class="e">${WEM[k]}</div><div class="tp">${avg}°</div><div class="rp">${k==='rain'&&d.pop!=null?d.pop+'%':''}</div></div>`;
+  }).join('');
+}
+async function loadWeather(){
+  const fresh=WX.days&&WX.days[0]&&WX.days[0].date===today()&&Date.now()-WX.ts<3600e3;
+  if(fresh||WX.loading)return;
+  WX.loading=true;
+  try{
+    const ctl=new AbortController(),tm=setTimeout(()=>ctl.abort(),10000);
+    const r=await fetch(WX_URL,{signal:ctl.signal});clearTimeout(tm);
+    if(!r.ok)throw new Error('http');
+    const d=(await r.json()).daily;
+    WX.days=d.time.map((t,i)=>({date:t,code:d.weather_code[i],max:d.temperature_2m_max[i],min:d.temperature_2m_min[i],pop:d.precipitation_probability_max?d.precipitation_probability_max[i]:null}));
+    WX.ts=Date.now();WX.err=false;
+    try{localStorage.setItem('greenlog_wx',JSON.stringify({ts:WX.ts,days:WX.days}))}catch(e){}
+  }catch(e){WX.err=true}
+  WX.loading=false;
+  const el=$('#wx');if(el)el.innerHTML=wxHtml();
+}
 function noteForm(id){
   const n=id?S.notes.find(q=>q.id===id):null;
   const s=n?n.start:ui.osel,e=n&&n.end!==n.start?n.end:'';
@@ -587,6 +633,7 @@ function vOverview(){
   return `<main class="page bg-ov tabbed">
    <div class="decor" style="left:-40px;top:520px">${ill('monsteraG',150,{rot:-20})}</div>
    <div class="trow2"><button class="ib" data-act="back" data-fb="" aria-label="返回">${icon('back',24)}</button><div class="tw" style="align-items:center;gap:12px"><h1 class="pt">Overview</h1><button class="ib addn" data-act="addNote" aria-label="新增備注">${icon('plus',24)}</button></div><div class="till">${ill('succulent',56,{lf:G.g2,lf2:'#BFCDA9',pot:G.rose,st:'right:34px;bottom:2px'})}${ill('pothos',54,{lf:G.g1,lf2:G.mus,rot:20,st:'right:0;top:4px'})}</div></div>
+   <div class="wx" id="wx">${wxHtml()}</div>
    <section class="card ov">${calendar('o',ui.om,ui.osel,cell)}
      <div class="dayp"><div class="dayp-h"><b>${fmtDate(ui.osel)}</b></div>${nl.length?noteHtml+'<div class="sepn"></div>':''}${bottom}</div>
    </section>
@@ -662,6 +709,7 @@ function render(){
   window.scrollTo(0,y);
   lastKey=key;
   fitTitle();
+  if(a==='overview')loadWeather();
 }
 
 /* ============ 彈窗 / 提示 ============ */
