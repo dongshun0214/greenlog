@@ -506,7 +506,7 @@ function vList(){
 /* ============ 植物細節 ============ */
 /* ============ 天氣（Open-Meteo，台中） ============ */
 const WX_URL='https://api.open-meteo.com/v1/forecast?latitude=24.15&longitude=120.67&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max&timezone=Asia%2FTaipei&forecast_days=7';
-let WX={days:null,ts:0,err:false,loading:false};
+let WX={days:null,ts:0,err:false,msg:'',loading:false};
 try{const c=JSON.parse(localStorage.getItem('greenlog_wx')||'null');if(c&&Array.isArray(c.days)){WX.days=c.days;WX.ts=c.ts||0}}catch(e){}
 const WEM={sun:'☀️',rain:'🌧️',cloud:'☁️',part:'⛅',fog:'🌫️',snow:'🌨️'};
 function wxKind(code,pop){
@@ -520,7 +520,7 @@ function wxKind(code,pop){
 function wxHtml(){
   const td=today();
   const days=(WX.days||[]).filter(d=>d.date>=td).slice(0,7);
-  if(!days.length)return `<p class="note-s" style="grid-column:1/-1;margin:0">${WX.err?'天氣暫時載入不了':'天氣載入中…'}</p>`;
+  if(!days.length)return `<p class="note-s" data-act="wxRetry" style="grid-column:1/-1;margin:0">${WX.err?'天氣暫時載入不了（點一下重試）<br><span style="font-size:12px">'+esc(WX.msg)+'</span>':'天氣載入中…'}</p>`;
   return days.map(d=>{
     const [y,m,dd]=d.date.split('-').map(Number),isT=d.date===td;
     const k=wxKind(d.code,d.pop||0),avg=Math.round((d.max+d.min)/2);
@@ -533,14 +533,17 @@ async function loadWeather(){
   WX.loading=true;
   try{
     const ctl=new AbortController(),tm=setTimeout(()=>ctl.abort(),10000);
-    const r=await fetch(WX_URL,{signal:ctl.signal});clearTimeout(tm);
-    if(!r.ok)throw new Error('http');
+    let r;
+    try{r=await fetch(WX_URL,{signal:ctl.signal})}catch(e){throw new Error('連線失敗 '+(e.name==='AbortError'?'逾時':e.message))}
+    clearTimeout(tm);
+    if(!r.ok)throw new Error('伺服器回應 '+r.status);
     const d=(await r.json()).daily;
     WX.days=d.time.map((t,i)=>({date:t,code:d.weather_code[i],max:d.temperature_2m_max[i],min:d.temperature_2m_min[i],pop:d.precipitation_probability_max?d.precipitation_probability_max[i]:null}));
     WX.ts=Date.now();WX.err=false;
     try{localStorage.setItem('greenlog_wx',JSON.stringify({ts:WX.ts,days:WX.days}))}catch(e){}
-  }catch(e){WX.err=true}
+  }catch(e){WX.err=true;WX.msg=String(e.message||e)}
   WX.loading=false;
+  if(WX.err){const el0=$('#wx');if(el0)el0.innerHTML=wxHtml()}
   const el=$('#wx');if(el)el.innerHTML=wxHtml();
 }
 function noteForm(id){
@@ -883,6 +886,7 @@ async function fillUsage(){
 
 /* ============ 動作 ============ */
 const A={
+  wxRetry(){WX.err=false;WX.ts=0;WX.days=null;const el=$("#wx");if(el)el.innerHTML=wxHtml();loadWeather()},
   go:d=>go(d.to),
   back:d=>goBack(d.fb||''),
   closeSheet:()=>closeSheet(),
