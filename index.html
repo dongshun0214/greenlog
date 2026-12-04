@@ -95,6 +95,8 @@ h1,h2,h3,p{margin:0}
 .wd .tp{font-size:15px;font-weight:700}
 .wd .rp{font-size:13px;font-weight:700;color:#356078}
 .wx>p{grid-column:1/-1;margin:0;padding:12px 14px}
+.cols2,.colL,.colR,.ovbox,.ovc,.dxhead{display:contents}
+.thumbs .th:nth-child(n+5){display:none}
 .dxbar{display:flex;align-items:center;gap:10px;margin:2px 0 16px}
 /* tab bar */
 .tabs{position:fixed;left:14px;right:14px;bottom:calc(var(--sab) + 12px);z-index:30;display:flex;gap:4px;background:var(--cream);border:2.5px solid var(--ink);border-radius:28px;padding:5px;box-shadow:3px 4px 0 var(--shadow)}
@@ -247,6 +249,69 @@ h1,h2,h3,p{margin:0}
 #viewer img{max-width:100%;max-height:100%;object-fit:contain;border-radius:12px}
 #toast{position:fixed;left:50%;bottom:calc(var(--sab) + 96px);transform:translateX(-50%);background:var(--ink);color:#FBF6EA;padding:10px 18px;border-radius:999px;z-index:200;font-weight:700;display:none;max-width:86vw;text-align:center}
 #toast.on{display:block}
+/* ============ 電腦版 ============ */
+.snake,.sg{display:none}
+@media (min-width:900px){
+ body{overflow-x:visible}
+ .page{overflow:clip;padding:28px 40px calc(var(--sab) + 44px)}
+ .page.tabbed{padding-bottom:calc(var(--sab) + 112px)}
+ .tabs{left:50%;right:auto;width:480px;transform:translateX(-50%)}
+ #sheet .sh{left:50%;right:auto;width:560px;transform:translateX(-50%)}
+ .cols2{display:grid;grid-template-columns:1fr 1fr;gap:0 24px;align-items:start}
+ .colL,.colR{display:block;min-width:0}
+ .pg{grid-template-columns:repeat(auto-fill,minmax(128px,1fr))}
+ /* home */
+ .page.home{height:100dvh;min-height:0;padding:0;overflow:clip}
+ .home{--fs:clamp(104px,min(11.5vw,17vh),180px)}
+ .home .favs{order:-1;width:auto;flex-wrap:nowrap;justify-content:center;gap:0 2vw;margin:3.5vh 0 0}
+ .home .fav{width:var(--fs)}
+ .home .fav .av{width:var(--fs)!important;height:var(--fs)!important}
+ .home .fav .fn{max-width:var(--fs);font-size:17px}
+ .home .ttl{padding:7vh 64px 0 64px}
+ .home h1{font-size:clamp(110px,min(11vw,19vh),200px)}
+ .home .hb{margin-top:5vh;gap:20px}
+ /* overview */
+ .ovbox{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:auto 1fr;gap:0 24px;align-items:start}
+ .ovbox>.wx{grid-column:1;grid-row:1}
+ .ovbox>.ov{display:contents}
+ .ovbox .ovc,.ovbox .dayp{background:var(--cream);border:2.5px solid var(--ink);border-radius:22px 26px 20px 28px/26px 20px 28px 22px;box-shadow:3px 4px 0 var(--shadow);padding:16px;margin:0 0 16px}
+ .ovbox .ovc{display:block;grid-column:1;grid-row:2}
+ .ovbox .dayp{grid-column:2;grid-row:1/3;min-height:240px}
+ .ov .cd{min-height:84px}
+ /* dex */
+ .dxhead{display:block;position:sticky;top:0;z-index:20;background:#C3D0CF;margin:-28px -40px 14px;padding:28px 40px 2px}
+ .dxhead .search{margin-bottom:12px}
+ #dxl{display:grid;grid-template-columns:1fr 1fr;gap:0 24px}
+ /* plant detail */
+ .thumbs{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+ .thumbs .th{width:auto;aspect-ratio:3/2}
+ .thumbs .th:nth-child(n+5){display:block}
+ /* timeline */
+ .snake{display:block;margin-top:6px}
+ .sg{display:block;position:absolute;background:#6F786F;z-index:1}
+ .snake .tr{display:grid;grid-template-columns:repeat(5,1fr);gap:0 24px;margin-bottom:22px}
+ .snake .tr.rev{direction:rtl}
+ .snake .ti2{direction:ltr;position:relative;padding-top:32px;min-width:0}
+ .ti2 .dot{position:absolute;left:50%;top:5px;width:18px;height:18px;margin-left:-9px;border-radius:50%;background:var(--sage-d);border:3px solid var(--ink);z-index:2}
+ .sg.l{top:13px;left:-12px;width:calc(50% + 12px);height:3px}
+ .sg.r{top:13px;right:-12px;width:calc(50% + 12px);height:3px}
+ .sg.r.t{right:-17px;width:calc(50% + 17px)}
+ .sg.l.t{left:-17px;width:calc(50% + 17px)}
+ .sg.vr{right:-17px;width:3px}
+ .sg.vl{left:-17px;width:3px}
+ .sg.dn{top:13px;bottom:-22px}
+ .sg.up{top:-22px;height:38px}
+ .ti2 .dt{display:flex;align-items:center;gap:6px;margin-bottom:5px;font-size:13px}
+ .ti2 .dt b{font-size:14px}
+ .ti2 .dt span{color:var(--ink2)}
+ .ti2 .dt .xb{margin-left:auto;width:26px;height:26px}
+ .ti2 .ph{display:block;width:100%;height:clamp(100px,14.5vh,180px);border:2.5px solid var(--ink);border-radius:14px;overflow:hidden;padding:0;background:var(--cell)}
+ .ti2 .ph img{width:100%;height:100%;object-fit:cover;display:block}
+ .ti2 .nt{font-size:13px;margin-top:3px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+ .hero{min-height:64px;margin:0 0 6px}
+ .hero h1{font-size:26px}
+ .snake .tr{margin-bottom:20px}
+}
 </style>
 </head>
 <body>
@@ -413,6 +478,8 @@ const keyOf=h=>h.replace(/^#\/?/,'');
 function go(p){delete scrollMap[p];nav++;location.hash='#/'+p}
 function goBack(fb){if(nav>0){nav--;history.back()}else{location.hash='#/'+fb}}
 window.addEventListener('scroll',()=>{if(lastKey!==null)scrollMap[lastKey]=window.scrollY},{passive:true});
+const DESK=matchMedia('(min-width:900px)');
+DESK.addEventListener('change',()=>render());
 window.addEventListener('hashchange',()=>{closeSheet();closeViewer();render()});
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&!$('#sheet').classList.contains('on'))render()});
 
@@ -481,6 +548,7 @@ function vHome(){
 }
 function fitTitle(){
   const h=$('#gl');if(!h)return;
+  if(DESK.matches){h.style.fontSize='';return}
   const avail=h.parentElement.clientWidth-21-44-12;
   h.style.fontSize='80px';
   const w=h.offsetWidth;
@@ -500,8 +568,7 @@ function vList(){
    <div class="decor" style="left:-40px;top:620px">${ill('monsteraG',150,{rot:-20})}</div>
    ${THead('My Plants',`<span class="cntw">x ${S.plants.length}</span>`,`${ill('peperomia',54,{lf:G.g2,pot:G.clay,st:'right:34px;bottom:2px'})}${ill('monstera',56,{lf:G.g3,rot:12,st:'right:0;top:4px'})}`)}
    <div class="act2"><button class="btn" data-act="addPlant">${icon('plus',18)}新增植物</button></div>
-   ${sect('土培','repot',G.clay,soil,'還沒有土培植物')}
-   ${sect('水培','water','#5F8794',water,'還沒有水培植物')}
+   <div class="cols2 eq">${sect('土培','repot',G.clay,soil,'還沒有土培植物')}${sect('水培','water','#5F8794',water,'還沒有水培植物')}</div>
    ${tabs('list')}
   </main>`;
 }
@@ -584,6 +651,7 @@ function vPlant(id){
    <div class="decor" style="left:-30px;top:60px">${ill('monsteraG',150,{rot:-20})}</div>
    <div class="decor" style="right:-34px;top:300px">${ill('monsteraG',150,{rot:24})}</div>
    <div class="top"><button class="ib" data-act="back" data-fb="list" aria-label="返回">${icon('back',24)}</button><div class="sp"></div><button class="ib" data-act="editPlant" data-id="${id}" aria-label="編輯">${icon('note',22)}</button></div>
+   <div class="cols2"><div class="colL">
    <section class="card phead" style="position:relative">
      <button class="heartb ${p.fav?'on':''}" data-act="toggleFav" aria-label="我的最愛">${icon('heart',24,p.fav?'fill':'')}</button>
      <div class="row"><button class="lfb" data-act="stepPlant" data-s="-1" aria-label="上一個植物" ${S.plants.length<2?'disabled':''}>${ill('leaf',44,{lf:G.g4,rot:-35})}</button>${avatar(p,128)}<button class="lfb" data-act="stepPlant" data-s="1" aria-label="下一個植物" ${S.plants.length<2?'disabled':''}>${ill('leaf',44,{lf:G.g2,rot:35})}</button></div>
@@ -599,24 +667,37 @@ function vPlant(id){
      ${calendar('d',ui.dm,ui.dsel,cell)}
      <div class="dayp"><div class="dayp-h"><b>${fmtDate(ui.dsel)}</b><button class="btn sm" data-act="addRec" data-d="${ui.dsel}">${icon('plus',16)}新增紀錄</button></div>${recs}</div>
    </section>
+   </div><div class="colR">
    <section class="card"><div class="h3">${icon('cam',22)}成長時間線<span class="muted" style="font-size:14px;font-weight:400;margin-left:auto">${photos.length} 張</span></div>
-     ${photos.length?`<div class="thumbs">${photos.slice(0,4).map(ph=>`<div class="th"><img src="${ph.img}" alt=""></div>`).join('')}</div>`:`<p class="muted" style="margin-bottom:12px">還沒有照片，記錄一下它的成長吧</p>`}
+     ${photos.length?`<div class="thumbs">${photos.slice(0,6).map(ph=>`<div class="th"><img src="${ph.img}" alt=""></div>`).join('')}</div>`:`<p class="muted" style="margin-bottom:12px">還沒有照片，記錄一下它的成長吧</p>`}
      <div class="btnrow"><button class="btn ghost" data-act="go" data-to="plant/${id}/timeline">看時間線</button><button class="btn" data-act="addPhoto">${icon('plus',18)}新增照片</button></div>
    </section>
    ${dx.length?`<section class="card"><div class="h3">${icon('book',22)}圖鑑</div><div class="linkrow">${dx.map(x=>`<button data-act="go" data-to="dex/${x.id}">${icon('link',16)}${esc(x.name)}</button>`).join('')}</div></section>`:''}
+   </div></div>
    <p class="foot-info">${info}</p>
    <div style="text-align:center"><button class="linkbtn" data-act="delPlant" data-id="${id}">刪除這株植物</button></div>
   </main>`;
 }
 
 /* ============ 時間線 ============ */
+function snakeTL(p,photos){
+  const N=5,rows=[];
+  photos.forEach((ph,i)=>{
+    const r=Math.floor(i/N),c=i%N,R=r%2===0,last=i===photos.length-1,n=dayDiff(p.plantDate,ph.date)+1;
+    let sg='';
+    if(i>0)sg+=c>0?`<i class="sg ${R?'l':'r'}"></i>`:`<i class="sg ${R?'l':'r'} t"></i><i class="sg v${R?'l':'r'} up"></i>`;
+    if(!last)sg+=c<N-1?`<i class="sg ${R?'r':'l'}"></i>`:`<i class="sg ${R?'r':'l'} t"></i><i class="sg v${R?'r':'l'} dn"></i>`;
+    (rows[r]=rows[r]||[]).push(`<div class="ti2">${sg}<span class="dot"></span><div class="dt"><b>${ph.date.replace(/-/g,'/')}</b><span>${n>0?`第 ${n} 天`:'種植前'}</span><button class="xb" data-act="delPhoto" data-id="${ph.id}" aria-label="刪除">${icon('trash',15)}</button></div><button class="ph" data-act="viewPhoto" data-id="${ph.id}"><img src="${ph.img}" alt=""></button>${ph.note?`<p class="nt">${esc(ph.note)}</p>`:''}</div>`);
+  });
+  return `<div class="snake">${rows.map((r,i)=>`<div class="tr ${i%2?'rev':''}">${r.join('')}</div>`).join('')}</div>`;
+}
 function vTimeline(id){
   const p=getPlant(id);if(!p)return vMissing();
   const photos=[...p.photos].sort((a,b)=>b.date.localeCompare(a.date));
   return `<main class="page bg-plant">
    <div class="top"><button class="ib" data-act="back" data-fb="plant/${id}" aria-label="返回">${icon('back',24)}</button><div class="sp"></div><button class="btn" data-act="addPhoto">${icon('plus',18)}新增照片</button></div>
    ${hero('成長時間線',esc(p.name),`${ill('monstera',84,{lf:G.g3,rot:14,st:'right:0;top:-4px'})}${ill('leaf',50,{lf:G.g4,rot:-25,st:'right:76px;bottom:4px'})}`)}
-   ${photos.length?`<div class="tl">${photos.map(ph=>{const n=dayDiff(p.plantDate,ph.date)+1;return `<div class="ti"><div class="dt"><b>${ph.date.replace(/-/g,'/')}</b><span>${n>0?`陪伴第 ${n} 天`:'種植前'}</span><button class="xb" style="margin-left:auto" data-act="delPhoto" data-id="${ph.id}" aria-label="刪除">${icon('trash',18)}</button></div><button class="ph" data-act="viewPhoto" data-id="${ph.id}"><img src="${ph.img}" alt=""></button>${ph.note?`<p class="nt">${esc(ph.note)}</p>`:''}</div>`}).join('')}</div>`
+   ${photos.length&&DESK.matches?snakeTL(p,photos):photos.length?`<div class="tl">${photos.map(ph=>{const n=dayDiff(p.plantDate,ph.date)+1;return `<div class="ti"><div class="dt"><b>${ph.date.replace(/-/g,'/')}</b><span>${n>0?`陪伴第 ${n} 天`:'種植前'}</span><button class="xb" style="margin-left:auto" data-act="delPhoto" data-id="${ph.id}" aria-label="刪除">${icon('trash',18)}</button></div><button class="ph" data-act="viewPhoto" data-id="${ph.id}"><img src="${ph.img}" alt=""></button>${ph.note?`<p class="nt">${esc(ph.note)}</p>`:''}</div>`}).join('')}</div>`
      :`<section class="card empty"><div class="pair">${ill('leaf',44,{lf:G.g4,rot:-20})}${ill('leaf',44,{lf:G.g2,rot:20})}</div>還沒有照片<br>點右上角新增第一張吧</section>`}
   </main>`;
 }
@@ -639,10 +720,10 @@ function vOverview(){
   return `<main class="page bg-ov tabbed">
    <div class="decor" style="left:-40px;top:520px">${ill('monsteraG',150,{rot:-20})}</div>
    <div class="trow2"><button class="ib" data-act="back" data-fb="" aria-label="返回">${icon('back',24)}</button><div class="tw" style="align-items:center;gap:12px"><h1 class="pt">Overview</h1><button class="ib addn" data-act="addNote" aria-label="新增備注">${icon('plus',24)}</button></div><div class="till">${ill('succulent',56,{lf:G.g2,lf2:'#BFCDA9',pot:G.rose,st:'right:34px;bottom:2px'})}${ill('pothos',54,{lf:G.g1,lf2:G.mus,rot:20,st:'right:0;top:4px'})}</div></div>
-   <div class="wx" id="wx">${wxHtml()}</div>
-   <section class="card ov">${calendar('o',ui.om,ui.osel,cell)}
+   <div class="ovbox"><div class="wx" id="wx">${wxHtml()}</div>
+   <section class="card ov"><div class="ovc">${calendar('o',ui.om,ui.osel,cell)}</div>
      <div class="dayp"><div class="dayp-h"><b>${fmtDate(ui.osel)}</b></div>${nl.length?noteHtml+'<div class="sepn"></div>':''}${bottom}</div>
-   </section>
+   </section></div>
    ${tabs('overview')}
   </main>`;
 }
@@ -658,10 +739,10 @@ function vDex(){
   }).join('');
   return `<main class="page bg-dex tabbed">
    <div class="decor" style="right:-34px;top:420px">${ill('monsteraG',150,{rot:24})}</div>
-   ${THead('Plant Guide','',`${ill('staghorn',58,{lf:G.g1,lf2:G.g4,st:'right:0;top:2px'})}${ill('leaf',34,{lf:G.mus,rot:-28,st:'right:58px;bottom:6px'})}`)}
+   <div class="dxhead">${THead('Plant Guide','',`${ill('staghorn',58,{lf:G.g1,lf2:G.g4,st:'right:0;top:2px'})}${ill('leaf',34,{lf:G.mus,rot:-28,st:'right:58px;bottom:6px'})}`)}
    <div class="dxbar"><div class="seg" style="flex:1"><button class="${m?'':'on'}" data-act="dexTab" data-v="p">植物</button><button class="${m?'on':''}" data-act="dexTab" data-v="m">介質</button></div><button class="btn" data-act="dexForm" data-id="" data-k="${m?'m':'p'}">${icon('plus',18)}新增${m?'介質':'植物'}圖鑑</button></div>
-   ${list.length?`<input class="search" id="q" type="search" placeholder="搜尋圖鑑" autocomplete="off"><div id="dxl">${items}</div><p class="muted" id="noq" style="display:none;text-align:center">找不到符合的圖鑑</p>`
-     :`<section class="card empty"><div class="pair">${ill('staghorn',64,{lf:G.g1,lf2:G.g4})}${ill('peperomia',60,{lf:G.g2,pot:G.clay})}</div>${m?'還沒有介質圖鑑<br>把培養土、水苔等介質資料記在這裡吧':'還沒有植物圖鑑<br>把查到的植物資料記在這裡吧'}</section>`}
+   ${list.length?`<input class="search" id="q" type="search" placeholder="搜尋圖鑑" autocomplete="off"></div><div id="dxl">${items}</div><p class="muted" id="noq" style="display:none;text-align:center">找不到符合的圖鑑</p>`
+     :`</div><section class="card empty"><div class="pair">${ill('staghorn',64,{lf:G.g1,lf2:G.g4})}${ill('peperomia',60,{lf:G.g2,pot:G.clay})}</div>${m?'還沒有介質圖鑑<br>把培養土、水苔等介質資料記在這裡吧':'還沒有植物圖鑑<br>把查到的植物資料記在這裡吧'}</section>`}
    ${tabs('dex')}
   </main>`;
 }
@@ -671,29 +752,27 @@ function vDexItem(id,k){
   ui.did=id;ui.dk=k;
   const blk=(t,v)=>v?`<section class="card"><div class="h3">${ill('leaf',24,{lf:G.g2})}${t}</div><p class="txt">${esc(v)}</p></section>`:'';
   const prices=x.prices.filter(r=>r.m||r.p);
-  let links='';
+  let links=[];
   if(m){
     const ds=S.dex.filter(d=>(d.mediaIds||[]).includes(id)).sort(byName);
-    links=`<section class="card"><div class="h3">${icon('link',22)}適合的植物圖鑑 <span class="muted" style="font-size:14px;font-weight:400;margin-left:auto">${ds.length} 種</span></div>
+    links=[`<section class="card"><div class="h3">${icon('link',22)}適合的植物圖鑑 <span class="muted" style="font-size:14px;font-weight:400;margin-left:auto">${ds.length} 種</span></div>
      ${ds.length?`<div class="lgrid">${ds.map(d=>`<button class="pi" data-act="go" data-to="dex/${d.id}">${avatar(d,76)}<span class="nm">${esc(d.name)}</span></button>`).join('')}</div>`:'<p class="muted">還沒有植物圖鑑勾選這個介質，到植物圖鑑編輯時可以勾選</p>'}
-    </section>`;
+    </section>`];
   }else{
     const ps=x.plantIds.map(getPlant).filter(Boolean),ms=(x.mediaIds||[]).map(getMdex).filter(Boolean).sort(byName);
-    links=`<section class="card"><div class="h3">${icon('link',22)}我的植物 <span class="muted" style="font-size:14px;font-weight:400;margin-left:auto">${ps.length} 株</span></div>
+    links=[`<section class="card"><div class="h3">${icon('link',22)}我的植物 <span class="muted" style="font-size:14px;font-weight:400;margin-left:auto">${ps.length} 株</span></div>
      ${ps.length?`<div class="lgrid">${ps.map(p=>`<button class="pi" data-act="go" data-to="plant/${p.id}">${avatar(p,76)}<span class="nm">${esc(p.name)}</span></button>`).join('')}</div>`:'<p class="muted">還沒有連結自己的植物，按右上角編輯可以勾選</p>'}
-    </section>
-    <section class="card"><div class="h3">${icon('link',22)}適合介質 <span class="muted" style="font-size:14px;font-weight:400;margin-left:auto">${ms.length} 種</span></div>
+    </section>`,`<section class="card"><div class="h3">${icon('link',22)}適合介質 <span class="muted" style="font-size:14px;font-weight:400;margin-left:auto">${ms.length} 種</span></div>
      ${ms.length?`<div class="linkrow">${ms.map(md=>`<button data-act="go" data-to="dex/m/${md.id}">${icon('link',16)}${esc(md.name)}</button>`).join('')}</div>`:'<p class="muted">還沒有勾選適合介質，按右上角編輯可以勾選</p>'}
-    </section>`;
+    </section>`];
   }
+  const prCard=prices.length?`<section class="card"><div class="h3">${ill('leaf',24,{lf:G.mus})}花市價格</div>${prices.map(r=>`<div class="pr"><span>${esc(r.m||'—')}</span><b>${esc(fmtPrice(r.p)||'—')}</b></div>`).join('')}</section>`:'';
+  const headCard=`<section class="card dhead"><div style="display:flex;justify-content:center;align-items:center;gap:6px"><button class="lfb" data-act="stepDex" data-s="-1" aria-label="上一個" ${col(k).length<2?'disabled':''}>${ill('leaf',40,{lf:G.g4,rot:-35})}</button>${avatar(x,120)}<button class="lfb" data-act="stepDex" data-s="1" aria-label="下一個" ${col(k).length<2?'disabled':''}>${ill('leaf',40,{lf:G.g2,rot:35})}</button></div><h2>${esc(x.name)}</h2></section>`;
+  const cards=[headCard,...links,blk('特性',x.traits),blk(m?'使用方式':'照護方式',x.care),prCard,blk('備註',x.note)].filter(Boolean);
   return `<main class="page bg-dex">
    <div class="decor" style="left:-30px;top:60px">${ill('monsteraG',150,{rot:-20})}</div>
    <div class="top"><button class="ib" data-act="back" data-fb="dex" aria-label="返回">${icon('back',24)}</button><div class="sp"></div><button class="ib" data-act="dexForm" data-id="${id}" data-k="${k}" aria-label="編輯">${icon('note',22)}</button></div>
-   <section class="card dhead"><div style="display:flex;justify-content:center;align-items:center;gap:6px"><button class="lfb" data-act="stepDex" data-s="-1" aria-label="上一個" ${col(k).length<2?'disabled':''}>${ill('leaf',40,{lf:G.g4,rot:-35})}</button>${avatar(x,120)}<button class="lfb" data-act="stepDex" data-s="1" aria-label="下一個" ${col(k).length<2?'disabled':''}>${ill('leaf',40,{lf:G.g2,rot:35})}</button></div><h2>${esc(x.name)}</h2></section>
-   ${links}
-   ${blk('特性',x.traits)}${blk(m?'使用方式':'照護方式',x.care)}
-   ${prices.length?`<section class="card"><div class="h3">${ill('leaf',24,{lf:G.mus})}花市價格</div>${prices.map(r=>`<div class="pr"><span>${esc(r.m||'—')}</span><b>${esc(fmtPrice(r.p)||'—')}</b></div>`).join('')}</section>`:''}
-   ${blk('備註',x.note)}
+   <div class="cols2"><div class="colL">${cards.slice(0,3).join('')}</div><div class="colR">${cards.slice(3).join('')}</div></div>
    <div style="text-align:center"><button class="linkbtn" data-act="delDex" data-id="${id}" data-k="${k}">刪除這筆圖鑑</button></div>
   </main>`;
 }
