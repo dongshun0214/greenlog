@@ -74,7 +74,27 @@ h1,h2,h3,p{margin:0}
 .cntw{font-size:19px;font-weight:700;color:#4F6857;white-space:nowrap}
 .till{position:absolute;right:0;top:-6px;width:84px;height:84px;pointer-events:none}
 .till .ill{position:absolute}
-.act2{margin:2px 0 16px}
+.act2{margin:2px 0 16px;display:flex;align-items:center;gap:10px}
+.act2 .rt{margin-left:auto}
+/* 植物新增時間線（蛇形） */
+.ptl{--n:3;--cg:12px;--rg:22px;margin-top:10px}
+.ptl .tr{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:0 var(--cg);margin-bottom:var(--rg)}
+.ptl .tr.rev{direction:rtl}
+.ptl .pn{direction:ltr;position:relative;min-width:0}
+.ptl .pd{height:20px;line-height:20px;text-align:center;font-weight:700;font-size:13px;white-space:nowrap}
+.ptl .dot2{position:absolute;left:50%;top:22px;width:16px;height:16px;margin-left:-8px;border-radius:50%;background:var(--sage-d);border:3px solid var(--ink);z-index:2;box-sizing:border-box}
+.ptl .ps{position:absolute;background:#6F786F;z-index:1}
+.ptl .ps.l{top:29px;left:calc(var(--cg)/-2);width:calc(50% + var(--cg)/2);height:3px}
+.ptl .ps.r{top:29px;right:calc(var(--cg)/-2);width:calc(50% + var(--cg)/2);height:3px}
+.ptl .ps.r.t{right:-12px;width:calc(50% + 12px)}
+.ptl .ps.l.t{left:-12px;width:calc(50% + 12px)}
+.ptl .ps.vr{right:-12px;width:3px}
+.ptl .ps.vl{left:-12px;width:3px}
+.ptl .ps.dn{top:29px;bottom:calc(var(--rg)*-1)}
+.ptl .ps.up{top:calc(var(--rg)*-1);height:calc(var(--rg) + 32px)}
+.ptl .pav{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;padding-top:26px}
+.ptl .pav button{background:none;border:0;padding:0;cursor:pointer;line-height:0}
+.ptl .pav .av{border:2.5px solid var(--ink)}
 .ov .cd{min-height:60px;overflow:hidden}
 .ov .cd.today .dn{display:inline;min-width:0;height:auto;border-radius:0;background:none;color:inherit}
 .ov .cd .minis{flex-wrap:wrap;justify-content:center;max-width:100%;row-gap:1px}
@@ -569,7 +589,7 @@ function vList(){
    <div class="decor" style="right:-30px;top:340px">${ill('monsteraG',150,{rot:20})}</div>
    <div class="decor" style="left:-40px;top:620px">${ill('monsteraG',150,{rot:-20})}</div>
    ${THead('My Plants',`<span class="cntw">x ${S.plants.length}</span>`,`${ill('peperomia',54,{lf:G.g2,pot:G.clay,st:'right:34px;bottom:2px'})}${ill('monstera',56,{lf:G.g3,rot:12,st:'right:0;top:4px'})}`)}
-   <div class="act2"><button class="btn" data-act="addPlant">${icon('plus',18)}新增植物</button></div>
+   <div class="act2"><button class="btn" data-act="addPlant">${icon('plus',18)}新增植物</button><button class="btn ghost rt" data-act="go" data-to="ptl">${icon('cal',18)}查看時間線</button></div>
    <div class="cols2 eq">${sect('土培','repot',G.clay,soil,'還沒有土培植物')}${sect('水培','water','#5F8794',water,'還沒有水培植物')}</div>
    ${tabs('list')}
   </main>`;
@@ -778,6 +798,23 @@ function vDexItem(id,k){
    <div style="text-align:center"><button class="linkbtn" data-act="delDex" data-id="${id}" data-k="${k}">刪除這筆圖鑑</button></div>
   </main>`;
 }
+function vPlantLine(){
+  const groups={};
+  S.plants.forEach(p=>{(groups[p.plantDate||'']=groups[p.plantDate||'']||[]).push(p)});
+  const dates=Object.keys(groups).filter(Boolean).sort().reverse();
+  const N=DESK.matches?6:3,sz=DESK.matches?72:54,rows=[];
+  dates.forEach((d,i)=>{
+    const r=Math.floor(i/N),c=i%N,R=r%2===0,last=i===dates.length-1;
+    let sg='';
+    if(i>0)sg+=c>0?`<i class="ps ${R?'l':'r'}"></i>`:`<i class="ps ${R?'l':'r'} t"></i><i class="ps v${R?'l':'r'} up"></i>`;
+    if(!last)sg+=c<N-1?`<i class="ps ${R?'r':'l'}"></i>`:`<i class="ps ${R?'r':'l'} t"></i><i class="ps v${R?'r':'l'} dn"></i>`;
+    (rows[r]=rows[r]||[]).push(`<div class="pn">${sg}<div class="pd">${d.replace(/-/g,'/')}</div><span class="dot2"></span><div class="pav">${groups[d].sort(plantSort).map(p=>`<button data-act="go" data-to="plant/${p.id}" aria-label="${esc(p.name)}">${avatar(p,sz)}</button>`).join('')}</div></div>`);
+  });
+  return `<main class="page bg-list">
+   <div class="trow2"><button class="ib" data-act="back" data-fb="list" aria-label="返回">${icon('back',24)}</button><div class="tw"><h1 class="pt">Plant Timeline</h1></div><div class="till">${ill('monstera',56,{lf:G.g3,rot:12,st:'right:0;top:4px'})}</div></div>
+   ${dates.length?`<div class="ptl" style="--n:${N};${DESK.matches?'--cg:24px;':''}">${rows.map((r,i)=>`<div class="tr ${i%2?'rev':''}">${r.join('')}</div>`).join('')}</div>`:`<section class="card empty"><p class="muted">還沒有植物</p></section>`}
+  </main>`;
+}
 function vMissing(){return `<main class="page bg-home"><div class="top"><button class="ib" data-act="go" data-to="" aria-label="首頁">${icon('home',22)}</button></div><section class="card empty">找不到這個頁面<br>可能已經被刪除了</section></main>`}
 
 /* ============ 渲染 ============ */
@@ -786,6 +823,7 @@ function render(){
   let h;
   if(!a)h=vHome();
   else if(a==='list')h=vList();
+  else if(a==='ptl')h=vPlantLine();
   else if(a==='plant')h=c==='timeline'?vTimeline(b):vPlant(b);
   else if(a==='overview')h=vOverview();
   else if(a==='dex')h=b==='m'?vDexItem(c,'m'):b?vDexItem(b,'p'):vDex();
