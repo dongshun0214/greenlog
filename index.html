@@ -74,6 +74,10 @@ h1,h2,h3,p{margin:0}
 .cntw{font-size:19px;font-weight:700;color:#4F6857;white-space:nowrap}
 .till{position:absolute;right:0;top:-6px;width:84px;height:84px;pointer-events:none}
 .till .ill{position:absolute}
+.wnb{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 8px}
+.wnb[hidden]{display:none}
+.tg2{font:inherit;font-size:14px;font-weight:700;padding:6px 12px;border-radius:999px;border:2px solid var(--ink);background:var(--cream);color:var(--ink);cursor:pointer}
+.tg2.on{background:var(--sage-d);color:#fff}
 .act2{margin:2px 0 16px;display:flex;align-items:center;gap:10px}
 .act2 .rt{margin-left:auto}
 /* 植物新增時間線（蛇形） */
@@ -867,6 +871,7 @@ function plantForm(id){
    <div class="sh-f"><button class="btn ghost" data-act="closeSheet">取消</button><button class="btn" data-act="savePlant" data-id="${id||''}">儲存</button></div>`);
 }
 /* 照護紀錄表單 */
+const WNOTES=['澆透','加水','換水','泡水','泡盤'];
 function recForm(type,date){
   draft={types:new Set(type?[type]:[])};
   openSheet(`${shHead('新增紀錄')}
@@ -874,7 +879,7 @@ function recForm(type,date){
     <div class="tgrid">${TYPES.map(t=>`<button class="tg ${draft.types.has(t.k)?'on':''}" data-act="tgType" data-t="${t.k}">${chip(t.k,34)}${t.n}</button>`).join('')}</div>
     <p class="note-s">可以一次選多個</p>
     <label class="fl">日期<input id="r-date" type="date" value="${date||today()}"></label>
-    <label class="fl">備註（選填）<textarea id="r-note" placeholder="例：換成 5 吋盆、加了緩效肥"></textarea></label>
+    <div class="fl">備註（選填）<div class="wnb" id="wnb" ${draft.types.has('water')?'':'hidden'}>${WNOTES.map(n=>`<button type="button" class="tg2" data-act="wNote" data-n="${n}">${n}</button>`).join('')}</div><textarea id="r-note" placeholder="例：換成 5 吋盆、加了緩效肥"></textarea></div>
    </div>
    <div class="sh-f"><button class="btn ghost" data-act="closeSheet">取消</button><button class="btn" data-act="saveRec">儲存</button></div>`);
 }
@@ -1067,7 +1072,8 @@ const A={
   calToday:d=>{if(d.s==='d'){ui.dm=today().slice(0,7);ui.dsel=today()}else{ui.om=today().slice(0,7);ui.osel=today()}render()},
   pickDay:d=>{if(d.s==='d')ui.dsel=d.d;else ui.osel=d.d;render()},
   addRec:d=>recForm(d.t||'',d.d||ui.dsel),
-  tgType:(d,t)=>{if(draft.types.has(d.t))draft.types.delete(d.t);else draft.types.add(d.t);t.classList.toggle('on')},
+  tgType:(d,t)=>{if(draft.types.has(d.t))draft.types.delete(d.t);else draft.types.add(d.t);t.classList.toggle('on');const w=$('#wnb');if(w)w.hidden=!draft.types.has('water')},
+  wNote:(d,t)=>{const n=$('#r-note'),on=t.classList.contains('on');$$('#wnb .tg2').forEach(b=>b.classList.remove('on'));if(on){n.value=''}else{t.classList.add('on');n.value=d.n}},
   saveRec:()=>{
     const p=getPlant(ui.pid);if(!p)return;
     const date=$('#r-date').value,note=$('#r-note').value.trim();
